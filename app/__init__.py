@@ -1,0 +1,66 @@
+from logging.config import dictConfig
+
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.exceptions import RequestValidationError
+from fastapi_pagination import add_pagination
+from quantum_notify_auth import QuantumNotifyAuth, jwt_apikey_auth
+
+from app.core.exceptions import AppException, AppExceptionCase, app_exception_handler
+from app.core.extensions import celery
+from app.core.log import log_config
+from app.services import RedisService
+from config import settings
+
+
+def create_app(**kwargs):
+    dictConfig(log_config())
+    app = FastAPI(
+        title=settings.app_name,
+        description="service for routing sms",
+        version="1.0.0",
+        dependencies=[Depends(jwt_apikey_auth)],
+    )
+    register_middlewares(app)
+    register_extensions(app)
+    register_event(app)
+    return app
+
+
+def register_middlewares(app: FastAPI):
+    return None
+
+
+def register_extensions(app: FastAPI):
+    add_pagination(app)
+    QuantumNotifyAuth.init(app, settings, RedisService)
+
+    @app.exception_handler(HTTPException)
+    def handle_http_exception(request, exc):
+        return app_exception_handler.http_exception_handler(exc)
+
+    @app.exception_handler(AppExceptionCase)
+    def handle_app_exceptions(request, exc):
+        return app_exception_handler.app_exception_handler(exc)
+
+    @app.exception_handler(RequestValidationError)
+    def handle_validation_exceptions(request, exc):
+        return app_exception_handler.validation_exception_handler(exc)
+
+    return None
+
+
+def register_event(app):
+    @app.on_event("startup")
+    async def startup():
+        pass
+
+    return None
+
+
+def init_celery():
+    class ContextTask(celery.Task):
+        def __call__(self, *args, **kwargs):
+            return self.run(*args, **kwargs)
+
+    celery.Task = ContextTask
+    return celery
