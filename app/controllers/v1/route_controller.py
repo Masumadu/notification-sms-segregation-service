@@ -37,30 +37,32 @@ class RouteController:
         for network in routes:
             network_recipients, other_recipients = self.filter_recipients(
                 recipients=batch,
-                prefix=routes.get(network).get("prefix"),
+                prefix=routes.get(network, {}).get("prefix", []),
                 odoo=obj_data.get("odoo_format"),
             )
             if network_recipients:
-                obj_data["queue_name"] = f"{obj_data.get('queue_name')}_{network}"
                 self.create_route_task(
+                    queue=f"{obj_data.get('queue_name')}_{network}",
                     obj_data=obj_data,
                     recipients=network_recipients,
-                    routes=routes.get(network).get("routes", []),
+                    routes=routes.get(network, {}).get("routes", []),
                 )
+            batch = other_recipients
         if batch:
-            obj_data["queue_name"] = f"{obj_data.get('queue_name')}_mtn"
             self.create_route_task(
+                queue=f"{obj_data.get('queue_name')}_mtn",
                 obj_data=obj_data,
                 recipients=batch,
-                routes=routes.get("mtn").get("routes", []),
+                routes=routes.get("mtn", {}).get("routes", []),
             )
         return None
 
     # noinspection PyMethodMayBeStatic
-    def create_route_task(self, obj_data: dict, recipients: list, routes: list):
+    def create_route_task(
+        self, queue: str, obj_data: dict, recipients: list, routes: list
+    ):
         from app.tasks import publish_to_rabbitmq
 
-        queue = obj_data.get("queue_name")
         try:
             publish_to_rabbitmq(
                 queue=queue,
@@ -93,6 +95,8 @@ class RouteController:
                     "odoo_format": obj_data.get("odoo_format"),
                     "user_id": obj_data.get("user_id"),
                     "task_id": obj_data.get("task_id"),
+                    "origin": obj_data.get("origin"),
+                    "queue_name": obj_data.get("queue_name"),
                 },
             )
         return None
@@ -105,19 +109,17 @@ class RouteController:
 
     # noinspection PyMethodMayBeStatic
     def odoo_recipients(self, recipients: list, prefix: list):
-        numbers = set()
-        prefix = prefix or []
+        numbers = []
         for recipient in recipients:
             number = recipient.get("number")
             if f"0{number[4:6]}" in prefix:
-                numbers.add(recipient)
-        difference = list_of_dict_to_set(recipients) - numbers
-        return set_to_list_of_dict(numbers), set_to_list_of_dict(difference)
+                numbers.append(recipient)
+        difference = list_of_dict_to_set(recipients) - list_of_dict_to_set(numbers)
+        return numbers, set_to_list_of_dict(difference)
 
     # noinspection PyMethodMayBeStatic
     def other_recipients(self, recipients: list, prefix: list):
         numbers = set()
-        prefix = prefix or []
         for recipient in recipients:
             if f"0{recipient[4:6]}" in prefix:
                 numbers.add(recipient)

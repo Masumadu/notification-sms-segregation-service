@@ -44,7 +44,7 @@ if __name__ == "__main__":
             data = json.loads(msg.value)
             task_id = data.get("task_id")
             loguru_logger.info(
-                f"SmsTask[{settings.app_name} | {settings.app_env}|{task_id} | received]"
+                f"SmsTask[{settings.app_name} | {settings.app_env}| {task_id} | received]"
             )
             obj_graph = pinject.new_object_graph(
                 modules=None,

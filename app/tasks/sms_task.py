@@ -15,7 +15,7 @@ def publish_to_rabbitmq(
     try:
         celery.send_task(
             task_name,
-            kwargs={"sms_data": sms_data},
+            kwargs=sms_data,
             queue=Queue(
                 name=queue,
                 exchange=Exchange(queue, type=queue_type),
