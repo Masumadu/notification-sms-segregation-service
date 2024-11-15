@@ -34,11 +34,10 @@ class RouteController:
         return None
 
     def create_sms_network_queue(self, obj_data: dict, batch: list, routes: dict):
+        batch = self.format_recipients(batch, obj_data.get("odoo_format"))
         for network in routes:
             network_recipients, other_recipients = self.filter_recipients(
-                recipients=batch,
-                prefix=routes.get(network, {}).get("prefix", []),
-                odoo=obj_data.get("odoo_format"),
+                recipients=batch, prefix=routes.get(network, {}).get("prefix", [])
             )
             if network_recipients:
                 self.create_route_task(
@@ -102,13 +101,13 @@ class RouteController:
         return None
 
     # noinspection PyMethodMayBeStatic
-    def filter_recipients(self, recipients: list, prefix: list, odoo: bool = False):
-        if odoo:
-            return self.odoo_recipients(recipients, prefix)
-        return self.other_recipients(recipients, prefix)
+    def format_recipients(self, recipients: list, odoo: bool):
+        if not odoo:
+            recipients = [{"number": recipient} for recipient in recipients]
+        return recipients
 
     # noinspection PyMethodMayBeStatic
-    def odoo_recipients(self, recipients: list, prefix: list):
+    def filter_recipients(self, recipients: list, prefix: list):
         numbers = []
         for recipient in recipients:
             number = recipient.get("number")
@@ -116,11 +115,3 @@ class RouteController:
                 numbers.append(recipient)
         difference = list_of_dict_to_set(recipients) - list_of_dict_to_set(numbers)
         return numbers, set_to_list_of_dict(difference)
-
-    # noinspection PyMethodMayBeStatic
-    def other_recipients(self, recipients: list, prefix: list):
-        numbers = set()
-        for recipient in recipients:
-            if f"0{recipient[4:6]}" in prefix:
-                numbers.add(recipient)
-        return list(numbers), list(set(recipients) - numbers)
