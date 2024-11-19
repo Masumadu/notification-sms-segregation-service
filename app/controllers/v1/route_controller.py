@@ -34,7 +34,7 @@ class RouteController:
         return None
 
     def create_sms_network_queue(self, obj_data: dict, batch: list, routes: dict):
-        batch = self.format_recipients(batch, obj_data.get("odoo_format"))
+        batch = self.format_recipients(batch)
         for network in routes:
             network_recipients, other_recipients = self.filter_recipients(
                 recipients=batch, prefix=routes.get(network, {}).get("prefix", [])
@@ -67,6 +67,7 @@ class RouteController:
                 queue=queue,
                 sms_data={
                     "sms_id": obj_data.get("sms_id"),
+                    "total_recipients": obj_data.get("total_recipients"),
                     "sender": obj_data.get("sender"),
                     "recipients": recipients,
                     "message": obj_data.get("message"),
@@ -85,6 +86,7 @@ class RouteController:
                 topic=obj_data.get("origin"),
                 value={
                     "sms_id": obj_data.get("sms_id"),
+                    "total_recipients": obj_data.get("total_recipients"),
                     "sender": obj_data.get("sender"),
                     "recipients": recipients,
                     "message": obj_data.get("message"),
@@ -101,8 +103,8 @@ class RouteController:
         return None
 
     # noinspection PyMethodMayBeStatic
-    def format_recipients(self, recipients: list, odoo: bool):
-        if not odoo:
+    def format_recipients(self, recipients: list):
+        if any(isinstance(recipient, str) for recipient in recipients):
             recipients = [{"number": recipient} for recipient in recipients]
         return recipients
 
