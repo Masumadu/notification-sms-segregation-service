@@ -1,1 +1,2 @@
+from .network_prefix_controller import NetworkPrefixController
 from .route_controller import RouteController

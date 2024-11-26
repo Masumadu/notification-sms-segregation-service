@@ -1,6 +1,5 @@
 import os
 
-import fakeredis
 import pytest
 from fastapi.testclient import TestClient
 
@@ -22,20 +21,16 @@ class BaseTestCase(MockSideEffects):
         test_client = TestClient(app)
         self.setup_test_data()
         self.setup_patches(mocker)
-        self.instantiate_classes(redis_instance=self.redis)
+        self.instantiate_classes()
         yield test_client
 
     def setup_test_data(self):
         self.route_test_data = RouteTestData()
 
-    def instantiate_classes(self, redis_instance):
-        self.route_controller = RouteController(redis_service=redis_instance)
+    def instantiate_classes(self):
+        self.route_controller = RouteController()
 
     def setup_patches(self, mocker, **kwargs):
-        self.redis = mocker.patch(
-            "app.services.redis_service.redis_conn",
-            fakeredis.FakeStrictRedis(decode_responses=True),
-        )
         mocker.patch("app.core.log.MailHandler.send_mail")
         mocker.patch("app.controllers.v1.route_controller.publish_to_kafka")
         mocker.patch("app.tasks.sms_task.celery")

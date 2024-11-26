@@ -38,29 +38,29 @@ if __name__ == "__main__":
         app = create_app()
         # Create Application before importing from app
         from app.controllers.v1 import RouteController
-        from app.services import RedisService
 
         for msg in consumer:
             data = json.loads(msg.value)
-            task_id = data.get("task_id")
+            batch_id = data.get("batch_id")
+            total = len(data.get("recipients"))
             loguru_logger.info(
-                f"SmsTask[{settings.app_name} | {settings.app_env}| {task_id} | received]"
+                f"SmsBatch[{settings.app_name}({settings.app_env}) | Batch{batch_id, total} | received]"  # noqa
             )
             obj_graph = pinject.new_object_graph(
                 modules=None,
-                classes=[RouteController, RedisService],
+                classes=[RouteController],
             )
             route_controller: RouteController = obj_graph.provide(RouteController)
             try:
-                route_controller.sms_task(obj_data=data)
+                route_controller.sms_batch(obj_data=data)
                 loguru_logger.info(
-                    f"SmsTask[{settings.app_name} | {settings.app_env} | {task_id} | successful]\n"  # noqa
+                    f"SmsBatch[{settings.app_name}({settings.app_env}) | Batch{batch_id, total} | successful]\n"  # noqa
                 )
             except AppExceptionCase:
                 loguru_logger.info(
-                    f"SmsTask[{settings.app_name} | {settings.app_env} | {task_id} | failed]"  # noqa
+                    f"SmsBatch[{settings.app_name}({settings.app_env}) | Batch{batch_id, total} | failed]"  # noqa
                 )
             consumer.commit()
             loguru_logger.info(
-                f"SmsTask[{settings.app_name} | {settings.app_env} | {task_id} | offset commit successful]"  # noqa
+                f"SmsBatch[{settings.app_name}({settings.app_env}) | Batch{batch_id, total} | offset commit successful]"  # noqa
             )

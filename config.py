@@ -8,17 +8,20 @@ from app import constants
 
 
 class BaseConfig(BaseSettings):
-    # reminder: general application settings
-    app_name: str = "Sms Route Service"
+    # general application settings
+    app_name: str = "Sms ? Service"
     app_env: str = ""
     app_root: str = str(Path(__file__).parent)
     log_header: str = f"{app_name} Log"
     admin_mail_address: str = ""
+    cors_origins: str = "*"
+    # database config
+    db_uri: str = ""
     # rabbitmq config
     rmq_uri: str = ""
     # redis config
     redis_uri: str = ""
-    # reminder: mail server config
+    # mail server config
     mail_server: str = ""
     mail_server_port: str = ""
     default_mail_sender: str = ""
@@ -27,13 +30,21 @@ class BaseConfig(BaseSettings):
     # inter service http request
     internal_service_ssl: str = True
     user_service_base_url: str = ""
-    sms_manager_base_url: str = ""
     # kafka configuration
     kafka_bootstrap_servers: str = ""
     kafka_server_username: str = ""
     kafka_server_password: str = ""
     kafka_subscriptions: str = ""
     kafka_consumer_group: str = ""
+    # keycloak configuration
+    jwt_algorithms: list = ["HS256", "RS256"]
+    jwt_public_key: str = ""
+    keycloak_uri: str = ""
+    keycloak_realm: str = ""
+
+    @property
+    def SQLALCHEMY_DATABASE_URI(self):  # noqa
+        return self.db_uri
 
     class Config:
         env_file = ".env"
@@ -53,7 +64,11 @@ class ProductionConfig(BaseConfig):
 
 
 class TestingConfig(BaseConfig):
-    pass
+    test_db_uri: str = ""
+
+    @property
+    def SQLALCHEMY_DATABASE_URI(self):  # noqa
+        return self.test_db_uri
 
 
 def get_settings():
