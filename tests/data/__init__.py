@@ -1,1 +1,2 @@
+from .test_network_prefix_data import NetworkPrefixTestData
 from .test_route_data import RouteTestData

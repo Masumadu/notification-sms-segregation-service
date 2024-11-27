@@ -25,14 +25,14 @@ class RouteController:
                 recipients=batch, prefix=prefix
             )
             if network_recipients:
-                self.create_route_task(
+                self.create_route_batch(
                     queue=f"{obj_data.get('queue')}_{name}",
                     obj_data=obj_data,
                     recipients=network_recipients,
                 )
             batch = other_recipients
         if batch:
-            self.create_route_task(
+            self.create_route_batch(
                 queue=f"{obj_data.get('queue')}_mtn",
                 obj_data=obj_data,
                 recipients=batch,
@@ -40,7 +40,7 @@ class RouteController:
         return None
 
     # noinspection PyMethodMayBeStatic
-    def create_route_task(self, queue: str, obj_data: dict, recipients: list):
+    def create_route_batch(self, queue: str, obj_data: dict, recipients: list):
         from app.tasks import publish_to_rabbitmq
 
         try:
