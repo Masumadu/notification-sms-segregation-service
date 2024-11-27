@@ -9,7 +9,7 @@ from app import constants
 
 class BaseConfig(BaseSettings):
     # general application settings
-    app_name: str = "Sms ? Service"
+    app_name: str = "Sms Provider Segregation Service"
     app_env: str = ""
     app_root: str = str(Path(__file__).parent)
     log_header: str = f"{app_name} Log"
