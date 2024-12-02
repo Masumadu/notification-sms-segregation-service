@@ -1,12 +1,12 @@
 version: "3.8"
 services:
   backend:
-    image: sms-task-service:latest
-    container_name: "sms-task-service"
+    image: sms-segregation-service:latest
+    container_name: "sms-segregation-service"
     restart: on-failure
     env_file:
       - .env
-    command: ./start_app.sh
+    command: ./start_web.sh
     ports:
       - "5000:8000"
     networks:
@@ -21,7 +21,7 @@ services:
 
   db:
     image: postgres:12
-    container_name: "sms-task-service-database"
+    container_name: "sms-segregation-service-database"
     restart: on-failure
     environment:
       POSTGRES_USER: "admin"
