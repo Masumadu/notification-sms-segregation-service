@@ -1,16 +1,16 @@
 version: "3.8"
 services:
-  backend:
+  web:
     image: sms-segregation-service:latest
-    container_name: "sms-segregation-service"
+    container_name: "sms-segregation-web"
     restart: on-failure
     env_file:
       - .env
     command: ./start_web.sh
     ports:
-      - "5000:8000"
+      - "5001:8000"
     networks:
-      - arch_service
+      - sms_service
     depends_on:
       db:
         condition: service_healthy
@@ -19,20 +19,33 @@ services:
       rabbitmq:
         condition: service_healthy
 
+  consumer:
+    image: sms-segregation-service:latest
+    container_name: "sms-segregation-consumer"
+    restart: on-failure
+    env_file:
+      - .env
+    command: ./start_consumer.sh
+    networks:
+      - sms_service
+    depends_on:
+      web:
+        condition: service_started
+
   db:
     image: postgres:12
-    container_name: "sms-segregation-service-database"
+    container_name: "sms-segregation-database"
     restart: on-failure
     environment:
       POSTGRES_USER: "admin"
       POSTGRES_PASSWORD: "admin"
-      POSTGRES_DB: "sms_task_service"
+      POSTGRES_DB: "sms_segregation_database"
     volumes:
       - $PWD/.ignore_postgres_data:/var/lib/postgresql/data
     ports:
-      - "4000:5432"
+      - "4001:5432"
     networks:
-      - arch_service
+      - sms_service
     healthcheck:
         test: ["CMD", "pg_isready",  "-U", "admin", "-d", "admin"]
 
@@ -42,15 +55,15 @@ services:
     restart: on-failure
     command: redis-server --requirepass admin
     ports:
-      - "3000:6379"
+      - "3001:6379"
     networks:
-      - arch_service
+      - sms_service
     healthcheck:
       test: [ "CMD", "redis-cli", "ping" ]
 
   rabbitmq:
     image: "rabbitmq:3-management"
-    container_name: "rabbitmq"
+    container_name: "sms-segregation-rabbitmq"
     environment:
       RABBITMQ_ERLANG_COOKIE: "SWQOKODSQALRPCLNMEQG"
       RABBITMQ_DEFAULT_USER: "admin"
@@ -60,7 +73,7 @@ services:
       - "15670:15672"
       - "5670:5672"
     networks:
-      - arch_service
+      - sms_service
     healthcheck:
       test: rabbitmq-diagnostics -q ping
       interval: 30s
@@ -68,5 +81,5 @@ services:
       retries: 3
 
 networks:
-  arch_service:
-    name: arch_network
+  sms_service:
+    name: sms_network
