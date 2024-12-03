@@ -12,7 +12,7 @@ class TestNetworkPrefixView(BaseTestCase):
     def test_add_prefix(self, mock_service_request, test_app):
         with test_app as test_client:
             mock_service_request.return_value = self.user_service_find_user(
-                user_id=str(self.network_prefix_model.user_id)
+                user_id=str(self.network_prefix_model.created_by)
             )
             response = test_client.post(
                 f"{prefix_base_url}",
@@ -28,7 +28,7 @@ class TestNetworkPrefixView(BaseTestCase):
     def test_get_all_prefix(self, mock_service_request, test_app):
         with test_app as test_client:
             mock_service_request.return_value = self.user_service_find_user(
-                user_id=str(self.network_prefix_model.user_id)
+                user_id=str(self.network_prefix_model.created_by)
             )
             response = test_client.get(f"{prefix_base_url}", headers=self.headers)
         response_data = response.json()
@@ -40,7 +40,7 @@ class TestNetworkPrefixView(BaseTestCase):
     def test_update_prefix(self, mock_service_request, test_app):
         with test_app as test_client:
             mock_service_request.return_value = self.user_service_find_user(
-                user_id=str(self.network_prefix_model.user_id)
+                user_id=str(self.network_prefix_model.created_by)
             )
             response = test_client.patch(
                 f"{prefix_base_url}/{self.network_prefix_model.id}",
@@ -56,7 +56,7 @@ class TestNetworkPrefixView(BaseTestCase):
     def test_delete_prefix(self, mock_service_request, test_app):
         with test_app as test_client:
             mock_service_request.return_value = self.user_service_find_user(
-                user_id=str(self.network_prefix_model.user_id)
+                user_id=str(self.network_prefix_model.created_by)
             )
             response = test_client.delete(
                 f"{prefix_base_url}/{self.network_prefix_model.id}",

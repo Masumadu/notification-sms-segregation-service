@@ -7,7 +7,6 @@ class NetworkPrefixTestData:
         return {
             "name": NetworkProviderEnum.telecel.value,
             "prefix": "050",
-            "user_id": "e1185a35-b1b2-4f42-8a4c-5876d3965e88",
             "created_by": "e1185a35-b1b2-4f42-8a4c-5876d3965e88",
             "updated_by": "e1185a35-b1b2-4f42-8a4c-5876d3965e88",
         }

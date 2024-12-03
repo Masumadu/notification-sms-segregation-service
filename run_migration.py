@@ -7,6 +7,7 @@ from alembic.config import Config
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.log import log_config
+from app.factory import run_seed
 
 
 def run_alembic_migration():
@@ -23,5 +24,6 @@ def log_error(level: int, message: object, exec_info: bool = False):
 
 try:
     run_alembic_migration()
+    run_seed()
 except SQLAlchemyError:
     log_error(level=50, message=None, exec_info=True)

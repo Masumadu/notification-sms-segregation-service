@@ -12,7 +12,7 @@ class TestNetworkPrefixController(BaseTestCase):
     @pytest.mark.controller
     def test_add_prefix(self, test_app):
         result = self.network_prefix_controller.add_prefix(
-            auth_user=self.mock_decode_token(self.network_prefix_model.user_id),
+            auth_user=self.mock_decode_token(self.network_prefix_model.created_by),
             obj_data=self.network_prefix_test_data.add_prefix,
         )
 
@@ -32,7 +32,7 @@ class TestNetworkPrefixController(BaseTestCase):
     @pytest.mark.controller
     def test_delete_prefix(self, test_app):
         result = self.network_prefix_controller.delete_prefix(
-            auth_user=self.mock_decode_token(self.network_prefix_model.user_id),
+            auth_user=self.mock_decode_token(self.network_prefix_model.created_by),
             obj_id=self.network_prefix_model.id,
         )
         assert result is None
@@ -49,7 +49,7 @@ class TestNetworkPrefixController(BaseTestCase):
     @pytest.mark.controller
     def test_update_prefix(self, test_app):
         result = self.network_prefix_controller.update_prefix(
-            auth_user=self.mock_decode_token(self.network_prefix_model.user_id),
+            auth_user=self.mock_decode_token(self.network_prefix_model.created_by),
             obj_id=self.network_prefix_model.id,
             obj_data=self.network_prefix_test_data.update_prefix,
         )

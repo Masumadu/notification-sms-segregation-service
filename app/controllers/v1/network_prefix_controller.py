@@ -14,7 +14,6 @@ class NetworkPrefixController:
     def add_prefix(self, auth_user: dict, obj_data: dict) -> dict:
         return self.network_prefix_repository.create(
             obj_in={
-                "user_id": auth_user.get("id"),
                 "name": obj_data.get("name"),
                 "prefix": obj_data.get("prefix"),
                 "created_by": auth_user.get("id"),

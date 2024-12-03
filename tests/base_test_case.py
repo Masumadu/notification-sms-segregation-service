@@ -55,7 +55,9 @@ class BaseTestCase(MockSideEffects):
     def setup_patches(self, mocker, **kwargs):
         self.jwt_decode = mocker.patch(
             "quantum_notify_auth.util.jwt.decode",
-            return_value=self.mock_decode_token(str(self.network_prefix_model.user_id)),
+            return_value=self.mock_decode_token(
+                str(self.network_prefix_model.created_by)
+            ),
         )
         mocker.patch("app.core.log.MailHandler.send_mail")
         mocker.patch("app.controllers.v1.route_controller.publish_to_kafka")

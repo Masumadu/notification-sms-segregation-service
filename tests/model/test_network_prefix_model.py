@@ -13,7 +13,6 @@ class TestNetworkPrefixModel(BaseTestCase):
             )
         assert result
         assert hasattr(result, "id")
-        assert hasattr(result, "user_id")
         assert hasattr(result, "name")
         assert hasattr(result, "prefix")
         assert hasattr(result, "is_active")
