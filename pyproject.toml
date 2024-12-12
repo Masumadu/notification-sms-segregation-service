@@ -1,10 +1,10 @@
 [tool.poetry]
-name = "nova-fastapi-microservice"
+name = "sms-segregation-service"
 version = "0.1.0"
-description = "design template for building microservice using fastapi"
+description = "microservice for segregating sms based on the recipient network prefix"
 authors = ["Michael Asumadu <masumadu@archsolutions.online>"]
 readme = "README.md"
-packages = [{include = "nova_fastapi_microservice"}]
+packages = [{include = "sms_segregation_service"}]
 
 [tool.poetry.dependencies]
 python = "^3.10"
@@ -23,7 +23,7 @@ isort = "^5.12.0"
 blinker = "^1.6.2"
 pytz = "^2023.3"
 passlib = {extras = ["bcrypt"], version = "^1.7.4"}
-cryptography = "43.0.0"
+cryptography = "43.0.3"
 requests = "2.32.3"
 jinja2 = "3.1.4"
 pybreaker = "^1.0.2"

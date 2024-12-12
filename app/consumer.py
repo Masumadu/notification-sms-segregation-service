@@ -30,9 +30,13 @@ if __name__ == "__main__":
     except KafkaError as exc:
         loguru_logger.error(f"KafkaError({exc}) occurred while connecting")
     else:
-        subscriptions = settings.kafka_subscriptions.split("|")
-        consumer.subscribe(subscriptions)
-        loguru_logger.info(f"Topic Subscription List: {subscriptions}")
+        subscription = (
+            f"{settings.kafka_subscription}_{settings.app_alias}_batch".upper().split(
+                "|"
+            )
+        )
+        consumer.subscribe(subscription)
+        loguru_logger.info(f"Topic Subscription List: {subscription}")
         loguru_logger.info("AWAITING MESSAGES\n")
 
         app = create_app()
