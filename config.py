@@ -14,7 +14,7 @@ class BaseConfig(BaseSettings):
     app_alias: str = "sms"
     app_root: str = str(Path(__file__).parent)
     log_header: str = f"{app_name} Log"
-    admin_mail_address: str = ""
+    maintainer_mail_address: str = ""
     cors_origins: str = "*"
     # database server configuration
     db_host: str = ""
