@@ -56,8 +56,8 @@ jobs:
           --build-arg username=${{ secrets.USERNAME }} \
           --build-arg token=${{ secrets.TOKEN }} \
           --build-arg repo=${{ secrets.REPO }} \
-          --destination=ghcr.io/blueray-automation/quantum-notification-user-service:$CI_TAG \
+          --destination=ghcr.io/blueray-automation/quantum-notification-sms-segregation-service:$CI_TAG \
           --cache=true \
           --cache-dir=/cache \
           --compressed-caching=true \
-          --cache-repo=ghcr.io/blueray-automation/quantum-notification-user-service
+          --cache-repo=ghcr.io/blueray-automation/quantum-notification-sms-segregation-service
