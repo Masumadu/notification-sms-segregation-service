@@ -28,7 +28,13 @@ class BaseConfig(BaseSettings):
     redis_server: str = ""
     redis_port: int = 6379
     redis_password: str = ""
-    # mail server config
+    # rabbitmq server configuration
+    rmq_server: str = ""
+    rmq_port: int = 5672
+    rmq_user: str = ""
+    rmq_password: str = ""
+    rmq_vhost: str = ""
+    # mail server configuration
     mail_server: str = ""
     mail_server_port: str = ""
     default_mail_sender: str = ""
@@ -37,13 +43,13 @@ class BaseConfig(BaseSettings):
     # inter service http request
     internal_service_ssl: str = True
     user_service_base_url: str = ""
-    # kafka configuration
+    # kafka server configuration
     kafka_bootstrap_servers: str = ""
     kafka_server_username: str = ""
     kafka_server_password: str = ""
     kafka_subscription: str = ""
     kafka_consumer_group: str = ""
-    # keycloak configuration
+    # keycloak server configuration
     jwt_algorithms: list = ["HS256", "RS256"]
     jwt_public_key: str = ""
     keycloak_uri: str = ""
