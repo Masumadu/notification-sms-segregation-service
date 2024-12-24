@@ -28,6 +28,4 @@ def publish_to_kafka(topic, value):
         )
         return producer.send(topic=topic, value=value)
     except KafkaError as exc:
-        raise AppException.BadRequestException(
-            error_message=f"kafka error with error {exc}"
-        )
+        raise AppException.BadRequestException(error_message=f"KafkaError({exc})")
