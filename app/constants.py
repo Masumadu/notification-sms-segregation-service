@@ -7,6 +7,7 @@ UAT_ENVIRONMENT = "uat"
 DEVELOPMENT_ENVIRONMENT = "development"
 
 SMS_DISPATCH_SIZE = 200
+SMS_BATCH_TOPIC = "{}_batch"
 
 
 class SortOrderEnum(enum.Enum):
@@ -17,4 +18,4 @@ class SortOrderEnum(enum.Enum):
 class NetworkProviderEnum(enum.Enum):
     telecel = "telecel"
     mtn = "mtn"
-    airtel_tigo = "airtel_tigo"
+    airteltigo = "airteltigo"

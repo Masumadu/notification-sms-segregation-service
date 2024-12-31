@@ -7,7 +7,7 @@ from app.producer import publish_to_kafka
 from app.utils import list_of_dict_to_set, load_in_batches, set_to_list_of_dict
 
 
-class RouteController:
+class SegregationController:
     def sms_batch(self, obj_data: dict):
         recipients = obj_data.get("recipients")
         network_prefixes = NetworkPrefixModel.get_recipient_prefix()
@@ -25,14 +25,14 @@ class RouteController:
                 recipients=batch, prefix=prefix
             )
             if network_recipients:
-                self.create_route_batch(
+                self.create_segregated_batch(
                     queue=f"{obj_data.get('queue')}_{name}",
                     obj_data=obj_data,
                     recipients=network_recipients,
                 )
             batch = other_recipients
         if batch:
-            self.create_route_batch(
+            self.create_segregated_batch(
                 queue=f"{obj_data.get('queue')}_mtn",
                 obj_data=obj_data,
                 recipients=batch,
@@ -40,7 +40,7 @@ class RouteController:
         return None
 
     # noinspection PyMethodMayBeStatic
-    def create_route_batch(self, queue: str, obj_data: dict, recipients: list):
+    def create_segregated_batch(self, queue: str, obj_data: dict, recipients: list):
         from app.tasks import publish_to_rabbitmq
 
         try:

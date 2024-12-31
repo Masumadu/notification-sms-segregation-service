@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import constants
-from app.controllers.v1 import NetworkPrefixController, RouteController
+from app.controllers.v1 import NetworkPrefixController, SegregationController
 from app.core.database import Base, engine, get_db_session
 from app.models import NetworkPrefixModel
 from app.repositories import NetworkPrefixRepository
@@ -50,7 +50,7 @@ class BaseTestCase(MockSideEffects):
         self.network_prefix_controller = NetworkPrefixController(
             network_prefix_repository=self.network_prefix_repository
         )
-        self.route_controller = RouteController()
+        self.route_controller = SegregationController()
 
     def setup_patches(self, mocker, **kwargs):
         self.jwt_decode = mocker.patch(
@@ -60,5 +60,5 @@ class BaseTestCase(MockSideEffects):
             ),
         )
         mocker.patch("app.core.log.MailHandler.send_mail")
-        mocker.patch("app.controllers.v1.route_controller.publish_to_kafka")
+        mocker.patch("app.controllers.v1.segregation_controller.publish_to_kafka")
         mocker.patch("app.tasks.sms_task.celery")
