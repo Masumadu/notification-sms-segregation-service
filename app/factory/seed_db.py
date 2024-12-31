@@ -5,7 +5,7 @@ from app.models import NetworkPrefixModel
 NETWORK_PREFIXES = {
     NetworkProviderEnum.telecel.value: ["020", "050"],
     NetworkProviderEnum.mtn.value: ["024", "025", "029", "053", "054", "055", "059"],
-    NetworkProviderEnum.airtel_tigo.value: ["026", "027", "056", "057"],
+    NetworkProviderEnum.airteltigo.value: ["026", "027", "056", "057"],
 }
 
 
