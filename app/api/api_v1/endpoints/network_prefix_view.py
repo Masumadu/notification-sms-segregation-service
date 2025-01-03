@@ -15,7 +15,7 @@ from app.schema.v1 import (
 )
 
 prefix_router = APIRouter()
-prefix_base_url = "/sms/api/v1/prefix"
+prefix_base_url = "/sms/prefix/api/v1"
 
 obj_graph = pinject.new_object_graph(
     modules=None,
