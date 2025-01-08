@@ -158,3 +158,5 @@ cython_debug/
 *.dat
 *.dir
 *.prof
+
+qnotify_pkg.sh

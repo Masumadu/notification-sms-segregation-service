@@ -169,3 +169,5 @@ docker-compose.yaml
 # poetory stuffs
 pyproject.toml
 poetry.lock
+
+qnotify_pkg.sh

@@ -16,11 +16,11 @@ WORKDIR /install
 
 COPY requirements.txt /requirements.txt
 
-RUN git clone https://$username:$token@$repo .
-
-RUN pip install --prefix=/install .
-
 RUN pip install --prefix=/install -r /requirements.txt
+
+COPY qnotify_pkg.txt /qnotify_pkg.txt
+
+RUN pip install --prefix=/install git+https://$token@$repo
 
 FROM base
 
