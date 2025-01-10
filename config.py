@@ -48,6 +48,8 @@ class BaseConfig(BaseSettings):
     kafka_server_username: str = ""
     kafka_server_password: str = ""
     kafka_subscription: str = ""
+    kafka_security_protocol: str = "SASL_PLAINTEXT"
+    kafka_sasl_mechanism: str = "SCRAM-SHA-512"
     # keycloak server configuration
     jwt_algorithms: list = ["HS256", "RS256"]
     jwt_public_key: str = ""

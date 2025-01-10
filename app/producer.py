@@ -21,8 +21,8 @@ def publish_to_kafka(topic, value):
             bootstrap_servers=settings.kafka_bootstrap_servers.split("|"),
             value_serializer=json_serializer,
             partitioner=get_partition,
-            security_protocol="SASL_PLAINTEXT",
-            sasl_mechanism="SCRAM-SHA-256",
+            security_protocol=settings.kafka_security_protocol,
+            sasl_mechanism=settings.kafka_sasl_mechanism,
             sasl_plain_username=settings.kafka_server_username,
             sasl_plain_password=settings.kafka_server_password,
         )
