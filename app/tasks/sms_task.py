@@ -7,7 +7,7 @@ from app.core.exceptions import AppException
 
 
 def publish_to_rabbitmq(
-    sms_data: dict,
+    message: dict,
     queue: str,
     queue_type: str = "direct",
     task_name: str = "send_sms_task",
@@ -15,7 +15,7 @@ def publish_to_rabbitmq(
     try:
         celery.send_task(
             task_name,
-            kwargs=sms_data,
+            kwargs=message,
             queue=Queue(
                 name=queue,
                 exchange=Exchange(queue, type=queue_type),

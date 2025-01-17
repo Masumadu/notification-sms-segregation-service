@@ -43,7 +43,8 @@ if __name__ == "__main__":
         from app.controllers.v1 import SegregationController
 
         for msg in consumer:
-            data = json.loads(msg.value)
+            message = json.loads(msg.value)
+            data, metadata = message.get("data"), message.get("metadata")
             batch_id = data.get("batch_id")
             total = len(data.get("recipients"))
             loguru_logger.info(
@@ -57,7 +58,7 @@ if __name__ == "__main__":
                 SegregationController
             )
             try:
-                route_controller.sms_batch(obj_data=data)
+                route_controller.sms_batch(obj_data=data, metadata=metadata)
                 loguru_logger.info(
                     f"SmsBatch[{settings.app_name}({settings.app_env}) | Batch{batch_id, total} | successful]\n"  # noqa
                 )
