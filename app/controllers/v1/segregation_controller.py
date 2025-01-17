@@ -71,6 +71,7 @@ class SegregationController:
                 "topic": metadata.get("topic"),
                 "retry": metadata.get("retry"),
                 "queue": queue,
+                "network": key,
             },
         }
         try:
