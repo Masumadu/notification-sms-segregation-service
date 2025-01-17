@@ -53,6 +53,7 @@ class SegregationController:
     ):
         from app.tasks import publish_to_rabbitmq
 
+        queue = f"{metadata.get('queue')}_{key}"
         message = {
             "data": {
                 "sms_id": obj_data.get("sms_id"),
@@ -65,10 +66,14 @@ class SegregationController:
                 "user_id": obj_data.get("user_id"),
                 "batch_id": obj_data.get("batch_id"),
             },
-            "metadata": metadata,
+            "metadata": {
+                "topic": metadata.get("topic"),
+                "retry": metadata.get("retry"),
+                "queue": queue,
+            },
         }
         try:
-            publish_to_rabbitmq(queue=f"{metadata.get('queue')}_{key}", message=message)
+            publish_to_rabbitmq(queue=queue, message=message)
         except AppException.InternalServerException:
             logger.error(
                 f"SegregationPublishError{obj_data.get('sms_id'), obj_data.get('batch_id')}"  # noqa
