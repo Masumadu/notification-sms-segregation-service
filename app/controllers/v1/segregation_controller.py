@@ -53,11 +53,12 @@ class SegregationController:
     ):
         from app.tasks import publish_to_rabbitmq
 
-        queue = f"{metadata.get('queue')}_{key}"
+        queue = f"{obj_data.get('trade_name')}_{obj_data.get('type')}_{key}".lower()
         message = {
             "data": {
                 "sms_id": obj_data.get("sms_id"),
                 "sender": obj_data.get("sender"),
+                "trade_name": obj_data.get("trade_name"),
                 "recipients": recipients,
                 "message": obj_data.get("message"),
                 "type": obj_data.get("type"),
@@ -70,7 +71,6 @@ class SegregationController:
                 "topic": metadata.get("topic"),
                 "retry": metadata.get("retry"),
                 "queue": queue,
-                "network": key,
             },
         }
         try:
