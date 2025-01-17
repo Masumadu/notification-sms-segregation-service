@@ -81,7 +81,7 @@ def register_extensions(app: FastAPI):
 def register_event(app):
     @app.on_event("startup")
     async def startup():
-        KafkaPublisher.get_instance()
+        pass
 
     @app.on_event("shutdown")
     async def shutdown():
