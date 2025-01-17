@@ -3,7 +3,7 @@ from typing import List
 from app.constants import SMS_DISPATCH_SIZE
 from app.core.exceptions import AppException
 from app.models import NetworkPrefixModel
-from app.producer import publish_to_kafka
+from app.producer import KafkaPublisher
 from app.utils import list_of_dict_to_set, load_in_batches, set_to_list_of_dict
 
 
@@ -60,7 +60,7 @@ class SegregationController:
                 },
             )
         except AppException.InternalServerException:
-            publish_to_kafka(
+            KafkaPublisher.publish_to_kafka(
                 topic=obj_data.get("topic"),
                 value={
                     "sms_id": obj_data.get("sms_id"),

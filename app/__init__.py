@@ -13,6 +13,7 @@ from app.core.database import get_db_session
 from app.core.exceptions import AppException, AppExceptionCase, app_exception_handler
 from app.core.extensions import celery
 from app.core.log import log_config
+from app.producer import KafkaPublisher
 from app.services import RedisService
 from config import settings
 
@@ -80,7 +81,11 @@ def register_extensions(app: FastAPI):
 def register_event(app):
     @app.on_event("startup")
     async def startup():
-        pass
+        KafkaPublisher.get_instance()
+
+    @app.on_event("shutdown")
+    async def shutdown():
+        KafkaPublisher.close()
 
     return None
 

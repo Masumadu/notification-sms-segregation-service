@@ -60,5 +60,7 @@ class BaseTestCase(MockSideEffects):
             ),
         )
         mocker.patch("app.core.log.MailHandler.send_mail")
-        mocker.patch("app.controllers.v1.segregation_controller.publish_to_kafka")
+        mocker.patch(
+            "app.controllers.v1.segregation_controller.KafkaPublisher.publish_to_kafka"
+        )
         mocker.patch("app.tasks.sms_task.celery")
