@@ -14,18 +14,26 @@ class SegregationController:
         recipients = obj_data.get("recipients")
         network_prefixes = NetworkPrefixModel.get_recipient_prefix()
         for batch in load_in_batches(data=recipients, size=SMS_DISPATCH_SIZE):
-            self.create_sms_network_queue(
-                obj_data=obj_data,
-                metadata=metadata,
-                batch=batch,
-                network_prefixes=network_prefixes,
-            )
+            batch = self.format_recipients(batch)
+            if obj_data.get("priority") == "high_priority":
+                self.create_sms_network_queue(
+                    obj_data=obj_data,
+                    metadata=metadata,
+                    batch=batch,
+                    network_prefixes=network_prefixes,
+                )
+            else:
+                self.create_segregated_batch(
+                    obj_data=obj_data,
+                    metadata=metadata,
+                    recipients=batch,
+                    queue=obj_data.get("priority"),
+                )
         return None
 
     def create_sms_network_queue(
         self, obj_data: dict, metadata: dict, batch: list, network_prefixes: List[tuple]
     ):
-        batch = self.format_recipients(batch)
         for network in network_prefixes:
             name, prefix = network
             network_recipients, other_recipients = self.filter_recipients(
@@ -36,7 +44,7 @@ class SegregationController:
                     obj_data=obj_data,
                     metadata=metadata,
                     recipients=network_recipients,
-                    key=name,
+                    queue=f"{obj_data.get('priority')}_{name}",
                 )
             batch = other_recipients
         if batch:
@@ -44,34 +52,32 @@ class SegregationController:
                 obj_data=obj_data,
                 metadata=metadata,
                 recipients=batch,
+                queue=f"{obj_data.get('priority')}_mtn",
             )
         return None
 
     # noinspection PyMethodMayBeStatic
     def create_segregated_batch(
-        self, obj_data: dict, metadata: dict, recipients: list, key: str = "mtn"
+        self, obj_data: dict, metadata: dict, recipients: list, queue: str
     ):
         from app.tasks import publish_to_rabbitmq
 
-        queue = f"{obj_data.get('trade_name')}_{obj_data.get('type')}_{key}".lower()
+        queue = queue.lower()
         message = {
             "data": {
+                "user_id": obj_data.get("user_id"),
                 "sms_id": obj_data.get("sms_id"),
+                "batch_id": obj_data.get("batch_id"),
                 "sender": obj_data.get("sender"),
-                "trade_name": obj_data.get("trade_name"),
                 "recipients": recipients,
                 "message": obj_data.get("message"),
-                "type": obj_data.get("type"),
                 "priority": obj_data.get("priority"),
                 "webhook_url": obj_data.get("webhook_url"),
-                "user_id": obj_data.get("user_id"),
-                "batch_id": obj_data.get("batch_id"),
             },
             "metadata": {
                 "topic": metadata.get("topic"),
                 "retry": metadata.get("retry"),
                 "queue": queue,
-                "network": key,
             },
         }
         try:

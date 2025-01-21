@@ -11,11 +11,8 @@ from loguru import logger as loguru_logger
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app import create_app  # noqa: E402
-from app.constants import SMS_BATCH_TOPIC  # noqa: E402
 from app.core.exceptions import AppExceptionCase  # noqa: E402
 from config import settings  # noqa: E402
-
-MESSAGE_ID = SMS_BATCH_TOPIC.format(settings.kafka_subscription).upper()
 
 if __name__ == "__main__":
     loguru_logger.info("CONNECTING TO KAFKA SERVER")
@@ -23,7 +20,7 @@ if __name__ == "__main__":
         consumer = KafkaConsumer(
             bootstrap_servers=settings.kafka_bootstrap_servers.split("|"),
             auto_offset_reset="earliest",
-            group_id=MESSAGE_ID,
+            group_id=settings.kafka_subscription,
             security_protocol=settings.kafka_security_protocol,
             sasl_mechanism=settings.kafka_sasl_mechanism,
             sasl_plain_username=settings.kafka_server_username,
@@ -33,7 +30,7 @@ if __name__ == "__main__":
     except KafkaError as exc:
         loguru_logger.error(f"KafkaError({exc}) occurred while connecting")
     else:
-        subscription = MESSAGE_ID.split("|")
+        subscription = settings.kafka_subscription.split("|")
         consumer.subscribe(subscription)
         loguru_logger.info(f"Topic Subscription List: {subscription}")
         loguru_logger.info("AWAITING MESSAGES\n")
