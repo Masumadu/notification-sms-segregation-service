@@ -1,3 +1,5 @@
+import uuid
+
 from amqp import exceptions as amqp_exc
 from kombu import Exchange, Queue
 from kombu import exceptions as kombu_exc
@@ -15,7 +17,7 @@ def publish_to_rabbitmq(
     try:
         celery.send_task(
             task_name,
-            kwargs=message,
+            kwargs={"idempotent_key": str(uuid.uuid4()), **message},
             queue=Queue(
                 name=queue,
                 exchange=Exchange(queue, type=queue_type),
