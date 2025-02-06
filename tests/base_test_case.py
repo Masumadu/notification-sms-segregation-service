@@ -2,8 +2,8 @@ import os
 
 import pytest
 from fastapi.testclient import TestClient
+from quantum_notify_auth import constants
 
-from app import constants
 from app.controllers.v1 import NetworkPrefixController, SegregationController
 from app.core.database import Base, engine, get_db_session
 from app.models import NetworkPrefixModel
@@ -54,7 +54,7 @@ class BaseTestCase(MockSideEffects):
 
     def setup_patches(self, mocker, **kwargs):
         self.jwt_decode = mocker.patch(
-            "quantum_notify_auth.util.jwt.decode",
+            "quantum_notify_auth.utils.util.jwt.decode",
             return_value=self.mock_decode_token(
                 str(self.network_prefix_model.created_by)
             ),

@@ -10,8 +10,9 @@ from loguru import logger as loguru_logger
 # Add "app" root to PYTHONPATH so we can import from app i.e. from app import create_app.
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
+from quantum_notify_auth.exceptions import AppExceptionCase  # noqa: E402
+
 from app import create_app  # noqa: E402
-from app.core.exceptions import AppExceptionCase  # noqa: E402
 from config import settings  # noqa: E402
 
 if __name__ == "__main__":

@@ -1,19 +1,23 @@
 from typing import List
 
 from fastapi.logger import logger
+from quantum_notify_auth.constants import SMS_SEGREGATION_SIZE
+from quantum_notify_auth.exceptions import AppException
+from quantum_notify_auth.utils import (
+    list_of_dict_to_set,
+    load_in_batches,
+    set_to_list_of_dict,
+)
 
-from app.constants import SMS_DISPATCH_SIZE
-from app.core.exceptions import AppException
 from app.models import NetworkPrefixModel
 from app.producer import KafkaPublisher
-from app.utils import list_of_dict_to_set, load_in_batches, set_to_list_of_dict
 
 
 class SegregationController:
     def sms_batch(self, obj_data: dict, metadata: dict):
         recipients = obj_data.get("recipients")
         network_prefixes = NetworkPrefixModel.get_recipient_prefix()
-        for batch in load_in_batches(data=recipients, size=SMS_DISPATCH_SIZE):
+        for batch in load_in_batches(data=recipients, size=SMS_SEGREGATION_SIZE):
             batch = self.format_recipients(batch)
             if obj_data.get("priority") == "high_priority":
                 self.create_sms_network_queue(

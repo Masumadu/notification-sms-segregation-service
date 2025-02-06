@@ -2,9 +2,9 @@ from datetime import datetime
 
 from fastapi_pagination import Params
 from fastapi_pagination.ext.sqlalchemy import paginate
+from quantum_notify_auth.utils import remove_none_fields
 
 from app.repositories import NetworkPrefixRepository
-from app.utils import remove_none_fields
 
 
 class NetworkPrefixController:

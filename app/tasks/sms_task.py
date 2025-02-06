@@ -3,9 +3,9 @@ import uuid
 from amqp import exceptions as amqp_exc
 from kombu import Exchange, Queue
 from kombu import exceptions as kombu_exc
+from quantum_notify_auth.exceptions import AppException
 
 from app.celery_app import celery
-from app.core.exceptions import AppException
 
 
 def publish_to_rabbitmq(

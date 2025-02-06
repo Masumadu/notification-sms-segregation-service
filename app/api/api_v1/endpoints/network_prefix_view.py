@@ -3,7 +3,7 @@ import uuid
 import pinject
 from fastapi import APIRouter, Depends, Request, status
 from fastapi_pagination import Page, Params
-from quantum_notify_auth import AuthorizeRequest
+from quantum_notify_auth.auth import AuthorizeRequest
 
 from app.controllers.v1 import NetworkPrefixController
 from app.repositories import NetworkPrefixRepository

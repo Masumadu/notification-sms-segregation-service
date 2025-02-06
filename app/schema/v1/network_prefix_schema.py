@@ -4,8 +4,7 @@ from typing import Union
 
 from fastapi import Query
 from pydantic import BaseModel, Field
-
-from app.constants import NetworkProviderEnum, SortOrderEnum
+from quantum_notify_auth.constants import SmsProviderEnum, SortOrderEnum
 
 
 class NetworkPrefixSchema(BaseModel):
@@ -27,7 +26,7 @@ class NetworkPrefixSchema(BaseModel):
 
 
 class AddNetworkPrefixSchema(BaseModel):
-    name: NetworkProviderEnum
+    name: SmsProviderEnum
     prefix: str = Field(min_length=3, max_length=3)
 
     class Config:
@@ -35,7 +34,7 @@ class AddNetworkPrefixSchema(BaseModel):
 
 
 class UpdateNetworkPrefixSchema(BaseModel):
-    name: NetworkProviderEnum = None
+    name: SmsProviderEnum = None
     prefix: str = Field(default=None, min_length=3, max_length=3)
     is_active: bool = None
 
