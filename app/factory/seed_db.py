@@ -1,11 +1,12 @@
-from app.constants import NetworkProviderEnum
+from quantum_notify_auth.constants import SmsProviderEnum
+
 from app.core.database import get_db_session
 from app.models import NetworkPrefixModel
 
 NETWORK_PREFIXES = {
-    NetworkProviderEnum.telecel.value: ["020", "050"],
-    NetworkProviderEnum.mtn.value: ["024", "025", "029", "053", "054", "055", "059"],
-    NetworkProviderEnum.airteltigo.value: ["026", "027", "056", "057"],
+    SmsProviderEnum.telecel.value: ["020", "050"],
+    SmsProviderEnum.mtn.value: ["024", "025", "029", "053", "054", "055", "059"],
+    SmsProviderEnum.airteltigo.value: ["026", "027", "056", "057"],
 }
 
 
