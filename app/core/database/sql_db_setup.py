@@ -40,8 +40,7 @@ def get_db_session():
     except (DBAPIError, IntegrityError) as exc:
         db.rollback()
         raise AppException.BadRequestException(
-            error_message=f"DatabaseError({exc.orig.args[0]})",
-            context=f"DatabaseError({exc})",
+            error_message=f"DatabaseError({exc.orig.args[0]})"
         )
     finally:
         db.close()
