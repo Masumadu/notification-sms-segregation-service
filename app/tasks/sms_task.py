@@ -26,5 +26,6 @@ def publish_to_rabbitmq(
         )
     except (kombu_exc.KombuError, amqp_exc.AMQPError) as exc:
         raise AppException.InternalServerException(
-            error_message=f"CeleryBrokerError({exc})"
+            error_message=f"CeleryBrokerError({exc})",
+            context=f"CeleryBrokerError({exc})",
         )
