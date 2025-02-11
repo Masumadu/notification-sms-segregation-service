@@ -8,19 +8,19 @@ from fastapi_pagination import add_pagination
 from quantum_notify_auth import QuantumNotifyAuth
 from quantum_notify_auth.auth import auth
 from quantum_notify_auth.exceptions import AppExceptionCase, app_exception_handler
+from quantum_notify_auth.log import log_config
 from sqlalchemy.exc import DBAPIError
 
 from app import api
 from app.core.database import get_db_session
 from app.core.extensions import celery
-from app.core.log import log_config
 from app.producer import KafkaPublisher
 from app.services import RedisService
 from config import settings
 
 
 def create_app(**kwargs):
-    dictConfig(log_config())
+    dictConfig(log_config(settings))
     app = FastAPI(
         title=settings.app_name,
         description="service for segregating sms based on the recipients network",

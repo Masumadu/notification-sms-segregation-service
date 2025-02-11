@@ -59,7 +59,7 @@ class BaseTestCase(MockSideEffects):
                 str(self.network_prefix_model.created_by)
             ),
         )
-        mocker.patch("app.core.log.MailHandler.send_mail")
+        mocker.patch("quantum_notify_auth.log.MailHandler.send_mail")
         mocker.patch(
             "app.controllers.v1.segregation_controller.KafkaPublisher.publish_to_kafka"
         )
