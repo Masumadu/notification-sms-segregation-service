@@ -61,7 +61,7 @@ if __name__ == "__main__":
                     f"SmsBatch[{settings.app_name}({settings.app_env}) | Batch{batch_id, total} | successful]\n"  # noqa
                 )
             except AppExceptionCase:
-                loguru_logger.info(
+                loguru_logger.error(
                     f"SmsBatch[{settings.app_name}({settings.app_env}) | Batch{batch_id, total} | failed]"  # noqa
                 )
             consumer.commit()

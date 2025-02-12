@@ -1,8 +1,7 @@
 from typing import List
 
-from fastapi.logger import logger
 from quantum_notify_auth.constants import SMS_SEGREGATION_SIZE
-from quantum_notify_auth.exceptions import AppException
+from quantum_notify_auth.exceptions import AppException, error_log
 from quantum_notify_auth.utils import (
     list_of_dict_to_set,
     load_in_batches,
@@ -87,7 +86,7 @@ class SegregationController:
         try:
             publish_to_rabbitmq(queue=queue, message=message)
         except AppException.InternalServerException:
-            logger.error(
+            error_log(
                 f"SegregationPublishError{obj_data.get('sms_id'), obj_data.get('batch_id')}"  # noqa
             )
             KafkaPublisher.publish_to_kafka(topic=metadata.get("topic"), value=message)
