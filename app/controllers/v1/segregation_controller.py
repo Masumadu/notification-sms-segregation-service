@@ -3,6 +3,7 @@ from typing import List
 from quantum_notify_auth.constants import SMS_SEGREGATION_SIZE
 from quantum_notify_auth.exceptions import AppException, error_log
 from quantum_notify_auth.utils import (
+    get_prefix,
     list_of_dict_to_set,
     load_in_batches,
     set_to_list_of_dict,
@@ -55,7 +56,7 @@ class SegregationController:
                 obj_data=obj_data,
                 metadata=metadata,
                 recipients=batch,
-                queue=f"{obj_data.get('priority')}_mtn",
+                queue=f"{obj_data.get('priority')}_airteltigo",
             )
         return None
 
@@ -103,7 +104,7 @@ class SegregationController:
         numbers = []
         for recipient in recipients:
             number = recipient.get("number")
-            if f"0{number[4:6]}" in prefix:
+            if get_prefix(number) in prefix:
                 numbers.append(recipient)
         difference = list_of_dict_to_set(recipients) - list_of_dict_to_set(numbers)
         return numbers, set_to_list_of_dict(difference)
