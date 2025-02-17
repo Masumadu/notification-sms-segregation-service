@@ -1,6 +1,6 @@
 from typing import List
 
-from quantum_notify_auth.constants import SMS_SEGREGATION_SIZE
+from quantum_notify_auth.constants import SMS_SEGREGATION_SIZE, SmsProviderEnum
 from quantum_notify_auth.exceptions import AppException, error_log
 from quantum_notify_auth.utils import (
     get_prefix,
@@ -19,23 +19,15 @@ class SegregationController:
         network_prefixes = NetworkPrefixModel.get_recipient_prefix()
         for batch in load_in_batches(data=recipients, size=SMS_SEGREGATION_SIZE):
             batch = self.format_recipients(batch)
-            if obj_data.get("priority") == "high_priority":
-                self.create_sms_network_queue(
-                    obj_data=obj_data,
-                    metadata=metadata,
-                    batch=batch,
-                    network_prefixes=network_prefixes,
-                )
-            else:
-                self.create_segregated_batch(
-                    obj_data=obj_data,
-                    metadata=metadata,
-                    recipients=batch,
-                    queue=obj_data.get("priority"),
-                )
+            self.create_provider_traffic(
+                obj_data=obj_data,
+                metadata=metadata,
+                batch=batch,
+                network_prefixes=network_prefixes,
+            )
         return None
 
-    def create_sms_network_queue(
+    def create_provider_traffic(
         self, obj_data: dict, metadata: dict, batch: list, network_prefixes: List[tuple]
     ):
         for network in network_prefixes:
@@ -48,7 +40,7 @@ class SegregationController:
                     obj_data=obj_data,
                     metadata=metadata,
                     recipients=network_recipients,
-                    queue=f"{obj_data.get('priority')}_{name}",
+                    network=name,
                 )
             batch = other_recipients
         if batch:
@@ -56,17 +48,20 @@ class SegregationController:
                 obj_data=obj_data,
                 metadata=metadata,
                 recipients=batch,
-                queue=f"{obj_data.get('priority')}_airteltigo",
+                network=SmsProviderEnum.airteltigo.value,
             )
         return None
 
     # noinspection PyMethodMayBeStatic
     def create_segregated_batch(
-        self, obj_data: dict, metadata: dict, recipients: list, queue: str
+        self, obj_data: dict, metadata: dict, recipients: list, network: str
     ):
         from app.tasks import publish_to_rabbitmq
 
-        queue = queue.lower()
+        if obj_data.get("priority") == "high_priority":
+            queue_ = f"{obj_data.get('priority')}_{network}".lower()
+        else:
+            queue_ = f"{obj_data.get('priority')}".lower()
         message = {
             "data": {
                 "user_id": obj_data.get("user_id"),
@@ -81,11 +76,12 @@ class SegregationController:
             "metadata": {
                 "topic": metadata.get("topic"),
                 "retry": metadata.get("retry"),
-                "queue": queue,
+                "queue": queue_,
+                "network": network,
             },
         }
         try:
-            publish_to_rabbitmq(queue=queue, message=message)
+            publish_to_rabbitmq(queue=queue_, message=message)
         except AppException.InternalServerException:
             error_log(
                 f"SegregationPublishError{obj_data.get('sms_id'), obj_data.get('batch_id')}"  # noqa
