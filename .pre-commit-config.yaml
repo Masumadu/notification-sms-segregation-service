@@ -73,4 +73,3 @@ repos:
       - id: python-safety-dependencies-check
         name: package vulnerability check
         files: pyproject.toml
-        args: ["--ignore=70612,73725"]
