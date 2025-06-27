@@ -48,7 +48,7 @@ class SegregationController:
                 obj_data=obj_data,
                 metadata=metadata,
                 recipients=batch,
-                network=SmsProviderEnum.airteltigo.value,
+                network=SmsProviderEnum.unknown.value,
             )
         return None
 
