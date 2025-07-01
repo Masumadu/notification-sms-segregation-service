@@ -43,7 +43,7 @@ class BaseConfig(BaseSettings):
     default_mail_sender_address: str = ""
     default_mail_sender_password: str = ""
     # inter service request
-    internal_service_ssl: str = True
+    internal_service_ssl: bool = True
     user_service_base_url: str = ""
     # kafka server configuration
     kafka_bootstrap_servers: str = ""
