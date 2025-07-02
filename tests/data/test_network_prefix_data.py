@@ -17,4 +17,4 @@ class NetworkPrefixTestData:
 
     @property
     def update_prefix(self):
-        return {"name": SmsProviderEnum.mtn.value}
+        return {"name": SmsProviderEnum.mtn.value, "is_active": True}

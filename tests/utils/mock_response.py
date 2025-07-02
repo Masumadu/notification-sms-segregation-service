@@ -1,3 +1,7 @@
+from amqp import exceptions as amqp_exc
+from quantum_notify_auth.exceptions import AppException
+
+
 class MockResponse:
     def __init__(self, status_code=200, json=None, text="", content=b""):
         self.status_code = status_code
@@ -7,14 +11,6 @@ class MockResponse:
 
     def json(self):
         return self._json
-
-    @property
-    def text(self):
-        return self._text
-
-    @property
-    def content(self):
-        return self._content
 
 
 class MockSideEffects:
@@ -64,3 +60,11 @@ class MockSideEffects:
                 },
             },
         )
+
+    # noinspection PyMethodMayBeStatic
+    def mock_rabbit_exception(self, *args, **kwargs):
+        raise AppException.InternalServerException(error_message="error")
+
+    # noinspection PyMethodMayBeStatic
+    def mock_celery_exception(self, *args, **kwargs):
+        raise amqp_exc.AMQPError("error")

@@ -23,3 +23,10 @@ class TestNetworkPrefixModel(BaseTestCase):
         assert hasattr(result, "is_deleted")
         assert hasattr(result, "deleted_by")
         assert hasattr(result, "deleted_at")
+
+    @pytest.mark.model
+    def test_get_network(self, test_app):
+        result = NetworkPrefixModel.get_network_prefix("050")
+
+        assert result
+        assert isinstance(result, NetworkPrefixModel)

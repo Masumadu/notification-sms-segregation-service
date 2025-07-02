@@ -1,1 +1,1 @@
-from .test_route_controller import TestRouteController
+from .test_segregation_controller import TestSegregationController
