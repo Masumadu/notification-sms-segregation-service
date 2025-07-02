@@ -194,6 +194,5 @@ jobs:
           --build-arg token=${{ secrets.TOKEN }} \
           --build-arg repo=${{ secrets.REPO }} \
           --build-arg branch=$BRANCH_NAME \
-          -t ghcr.io/blueray-automation/quantum-notification-sms-segregation-service:$CI_TAG \
           -t privatedr.quantumgroupgh.com/quantum-notification-sms-segregation-service:$CI_TAG \
           .
