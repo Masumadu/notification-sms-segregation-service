@@ -3,11 +3,11 @@
 # Define the directory mappings as an associative array
 declare -A dir_mapping
 dir_mapping["api/api_v1/endpoints"]=100
-dir_mapping["controllers"]=100
+dir_mapping["controllers/v1"]=100
 dir_mapping["models"]=100
 
 # Directories to check
-check_dirs=("api/api_v1/endpoints" "controllers" "models")
+check_dirs=("api/api_v1/endpoints" "controllers/v1" "models")
 
 for dir in "${check_dirs[@]}"; do
   # Get the corresponding integer value from the mapping
