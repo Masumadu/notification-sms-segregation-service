@@ -189,8 +189,8 @@ jobs:
         docker buildx build \
           --platform linux/amd64 \
           --output "type=registry,push=true" \
-          --cache-to=type=registry,ref=ghcr.io/blueray-automation/quantum-notification-sms-segregation-service:cache,mode=max \
-          --cache-from=type=registry,ref=ghcr.io/blueray-automation/quantum-notification-sms-segregation-service:cache \
+          --cache-to=type=registry,ref=privatedr.quantumgroupgh.com/quantum-notification-sms-segregation-service:cache,mode=max \
+          --cache-from=type=registry,ref=privatedr.quantumgroupgh.com/quantum-notification-sms-segregation-service:cache \
           --build-arg token=${{ secrets.TOKEN }} \
           --build-arg repo=${{ secrets.REPO }} \
           --build-arg branch=$BRANCH_NAME \
