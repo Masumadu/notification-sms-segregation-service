@@ -26,6 +26,7 @@ class BaseConfig(BaseSettings):
     # redis server configuration
     redis_server: str = ""
     redis_port: int = 6379
+    redis_db: int = 0
     redis_password: str = ""
     redis_sentinel: str = ""
     redis_sentinel_master: str = ""
@@ -93,6 +94,7 @@ class TestingConfig(BaseConfig):
     test_db_name: str = ""
     test_db_port: str = ""
     db_ssl: bool = False
+    redis_db: int = 1
 
     @property
     def SQLALCHEMY_DATABASE_URI(self):  # noqa
