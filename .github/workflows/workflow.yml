@@ -97,7 +97,7 @@ jobs:
       - name: Run Tests with Coverage
         continue-on-error: true
         run: |
-          poetry run coverage run -m pytest -v tests
+          poetry run coverage run -m pytest -vx tests
 
       - name: Validate Test Coverage
         run: |
