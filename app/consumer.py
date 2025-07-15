@@ -43,10 +43,10 @@ if __name__ == "__main__":
         for msg in consumer:
             message = json.loads(msg.value)
             data, metadata = message.get("data"), message.get("metadata")
-            batch_id = data.get("batch_id")
+            sms_id, batch_id = data.get("sms_id"), data.get("batch_id")
             total = len(data.get("recipients"))
             loguru_logger.info(
-                f"SmsBatch[{settings.app_name}({settings.app_env}) | Batch{batch_id, total} | received]"  # noqa
+                f"SmsBatch[{settings.app_name}({settings.app_env}) | Sms{sms_id, batch_id, total} | Received]"  # noqa
             )
             obj_graph = pinject.new_object_graph(
                 modules=None,
@@ -58,13 +58,13 @@ if __name__ == "__main__":
             try:
                 route_controller.sms_batch(obj_data=data, metadata=metadata)
                 loguru_logger.info(
-                    f"SmsBatch[{settings.app_name}({settings.app_env}) | Batch{batch_id, total} | successful]\n"  # noqa
+                    f"SmsBatch[{settings.app_name}({settings.app_env}) | Sms{sms_id, batch_id, total} | Successful]\n"  # noqa
                 )
             except AppExceptionCase:
                 loguru_logger.error(
-                    f"SmsBatch[{settings.app_name}({settings.app_env}) | Batch{batch_id, total} | failed]"  # noqa
+                    f"SmsBatch[{settings.app_name}({settings.app_env}) | Sms{sms_id, batch_id, total} | Failed]"  # noqa
                 )
             consumer.commit()
             loguru_logger.info(
-                f"SmsBatch[{settings.app_name}({settings.app_env}) | Batch{batch_id, total} | offset commit successful]"  # noqa
+                f"SmsBatch[{settings.app_name}({settings.app_env}) | Sms{sms_id, batch_id, total} | Offset_Commit_Successful]"  # noqa
             )
